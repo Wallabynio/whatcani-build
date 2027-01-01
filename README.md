@@ -47,6 +47,7 @@ before.
 | `how-we-work.html` | The five layers of "What can I build?" |
 | `planning-dictionary.html` | A–Z of NSW planning terms |
 | `wcib.css` | The shared stylesheet for all pages |
+| `wcib.js` | Small shared script: the menu drawing glides into the page title where the browser doesn't do it itself |
 | `sitemap.xml`, `robots.txt` | Page list for search engines; add any new page to `sitemap.xml` |
 | `images/` | Site photography, plus an image map in `images/README.md` |
 | `illustrations/` | The drawing set used in the menu and on How we work and the dictionary |
