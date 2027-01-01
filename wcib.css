@@ -749,33 +749,10 @@ body.menu-open .menu-btn .i-close { display: block; }
 @media (max-width: 1080px) { .checklist-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fence-stops { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .checklist-cards { grid-template-columns: minmax(0, 1fr); } .checklist-body { padding: var(--space-5) !important; } }
 @media print {
-  .site-header, .site-menu, .site-footer, .parallax-band, .to-top, .checklist-dl, .checklist-cards, .skip-link { display: none !important; }
+  .site-header, .site-menu, .site-footer, .parallax-band, .to-top, .checklist-dl, .checklist-cards, .subscribe, .skip-link { display: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
   section.on-white, section.on-black { padding: 24px 0 !important; background: #fff !important; }
 }
-
-/* ---------- Checklist download form (October 2026) ----------
-   A small dialog asks for first name, email and role before a checklist PDF downloads.
-   Sent to Formspree in the background; once sent, all five PDFs are unlocked on that device. */
-.dl-dialog { border: 0; padding: 0; background: transparent; color: var(--ink); width: calc(100% - 32px); max-width: 560px; max-height: calc(100% - 32px); }
-.dl-dialog::backdrop { background: rgba(30, 25, 25, 0.72); }
-.dl-dialog__card { position: relative; background: var(--stone); border-radius: var(--radius-lg); padding: var(--space-7); }
-.dl-dialog h2 { font-family: var(--font-serif); font-weight: 400; font-size: 30px; line-height: 36px; margin: var(--space-2) 0 var(--space-3); padding-right: 48px; }
-.dl-dialog p { font-size: 15px; line-height: 24px; margin: 0 0 var(--space-5); }
-.dl-dialog__close { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--paper); display: flex; align-items: center; justify-content: center; cursor: pointer; }
-.dl-dialog__close svg { width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 1.75; stroke-linecap: round; }
-.dl-form .form-field { margin-bottom: var(--space-4); }
-.dl-check { display: flex; gap: var(--space-3); align-items: flex-start; font-size: 15px; line-height: 22px; margin: var(--space-2) 0 var(--space-5); cursor: pointer; }
-.dl-check input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--navy); flex: none; }
-.dl-submit { width: 100%; justify-content: center; }
-.dl-submit:disabled { opacity: .7; cursor: progress; }
-.dl-error { font-weight: 600; margin: var(--space-4) 0 0 !important; }
-.dl-privacy { font-size: 13px !important; line-height: 19px !important; color: var(--charcoal); margin: var(--space-4) 0 0 !important; }
-.dl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.dl-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-.dl-help { font-size: 13px !important; line-height: 19px !important; color: var(--charcoal); margin: var(--space-5) 0 0 !important; }
-@media (max-width: 600px) { .dl-dialog__card { padding: var(--space-6) var(--space-5); } .dl-dialog h2 { font-size: 26px; line-height: 32px; } }
-@media print { .dl-dialog { display: none !important; } }
 
 /* ===== Modern refinements (round 1, October 2026) ===== */
 /* Optical sizes: Newsreader (6–72) and Inter (14–32) load with their opsz axis; the browser matches letterforms to the size. */
@@ -1814,6 +1791,8 @@ main > section, .soon { position: relative; }
 .subscribe .subscribe-form { grid-column: 8 / -1; grid-row: 1 / span 2; align-self: end; display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: var(--space-4); align-items: flex-end; margin: 0; max-width: none; }
 .subscribe .subscribe-form input[type="email"] { flex: 1 1 auto; min-width: 0; width: 100%; border: 0; border-bottom: 1px solid var(--taupe); border-radius: 0; background: transparent; padding: 10px 0 12px; font-size: 18px; line-height: 26px; }
 .subscribe .subscribe-form input[type="email"]:focus { outline: 0; border-bottom-color: var(--ink); box-shadow: 0 2px 0 0 var(--ink); }
+/* One quiet line under the free checklists: same form as the Articles page, smaller title. */
+.subscribe--line .subscribe__title { font-size: var(--t-h3, 30px); line-height: 1.15; margin: 0; }
 @media (max-width: 1080px) { .subscribe__title, .subscribe__text, .subscribe .subscribe-form { grid-column: 1 / -1; grid-row: auto; } .subscribe .subscribe-form { margin-top: var(--space-4); } }
 
 /* article reader */
@@ -1923,7 +1902,6 @@ section h2.dict-letter { font-size: clamp(72px, 9vw, 136px); line-height: .9; le
 .checklist-disclaimer { text-align: left; max-width: 46em; margin: 0 0 0 var(--axis); } .checklist-disclaimer + div { text-align: left !important; margin-left: var(--axis); }
 @media (max-width: 1080px) { .checklist-disclaimer, .checklist-disclaimer + div { margin-left: 0; } }
 .toc--az .toc__title { margin-bottom: var(--space-3); }
-.dl-dialog__card { border-radius: var(--radius-md); background: var(--paper); }
 @media (scripting: none) { .reveal { opacity: 1 !important; transform: none !important; animation: none !important; } }
 
 /* ---------- section bar: where a jump lands ---------- */
