@@ -23,3 +23,25 @@
     if ('onpagereveal' in window && window.wcibReveal === null) { addEventListener('wcib-reveal', start, { once: true }); setTimeout(start, 400); } else start();
   }
 })();
+(function () {
+  // The section bar: one component for every page that has <nav class="section-bar">. It marks the section in view.
+  var root = document.documentElement, head = document.getElementById('site-header'), bar = document.querySelector('.section-bar');
+  function size() { if (head) root.style.setProperty('--hdr', head.offsetHeight + 'px'); }
+  size(); addEventListener('resize', size);
+  if (!bar) return;
+  var list = bar.querySelector('.section-bar__list'), calm = matchMedia('(prefers-reduced-motion: reduce)'), last = null, busy = false;
+  var items = [].map.call(list.querySelectorAll('a'), function (a) { return [a, document.getElementById(a.getAttribute('href').slice(1))]; }).filter(function (x) { return x[1]; });
+  function mark() {
+    busy = false;
+    var line = bar.offsetHeight + (head ? head.offsetHeight : 0) + 40, cur = items[0];
+    items.forEach(function (x) { if (x[1].getBoundingClientRect().top <= line) cur = x; });
+    if (innerHeight + scrollY >= root.scrollHeight - 2) cur = items[items.length - 1];
+    if (!cur || cur[0] === last) return;
+    if (last) last.removeAttribute('aria-current');
+    last = cur[0]; last.setAttribute('aria-current', 'true');
+    // on a phone the bar swipes: keep the current item in the middle
+    if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: last.offsetLeft - list.offsetLeft - (list.clientWidth - last.offsetWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth' });
+  }
+  addEventListener('scroll', function () { if (!busy) { busy = true; requestAnimationFrame(mark); } }, { passive: true });
+  addEventListener('resize', mark); mark();
+})();
