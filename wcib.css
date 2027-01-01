@@ -1930,6 +1930,7 @@ section h2.dict-letter { font-size: clamp(72px, 9vw, 136px); line-height: .9; le
 [id].reveal, .reveal [id] { scroll-margin-top: calc(var(--hdr) + 64px); } /* a reveal moves 28px as it appears */
 .has-section-bar [id].reveal, .has-section-bar .reveal [id] { scroll-margin-top: calc(var(--hdr) + 124px); }
 .has-section-bar section[id] { scroll-margin-top: calc(var(--hdr) + 57px - var(--section-y) * .4); } /* the section fills the screen under the bar, its heading close to the top */
+@media (max-width: 1080px) { .has-section-bar .framed__head.reveal [id] { scroll-margin-top: calc(var(--hdr) + 158px); } } /* the label sits above the heading here, so leave it room */
 .section-bar__list { position: relative; }
 .section-bar__list a:focus-visible { outline-offset: -4px; }
 @media print { .section-bar { display: none; } }
